@@ -90,3 +90,6 @@ target/
 # Virtual environments
 venv/
 .venv/
+
+cred.txt
+local_s3/
