@@ -1,4 +1,5 @@
 [core]
-    remote = mylocal
-['remote "mylocal"']
-    url = ../local_s3
+    remote = myremote
+['remote "myremote"']
+    url = s3://imdb-buckets/dvc-store
+    region = ap-southeast-2

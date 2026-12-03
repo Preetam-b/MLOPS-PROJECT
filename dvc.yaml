@@ -45,7 +45,9 @@ stages:
     - data/processed
     - src/model/model_evaluation.py
     metrics:
-    - reports/metrics.json
+    - reports/metrics.json:
+         cache: false
+
     outs:
     - reports/experiment_info.json
 
