@@ -23,12 +23,29 @@ URL_PATTERN=re.compile(r"https?://\S+|www\.\S+")
 DIGIT_PATTERN=re.compile(r"\d+")
 PUNCT_PATTERN=re.compile(f"[{re.escape(string.punctuation)}]")
 SPACE_PATTERN=re.compile(r"\s+")
+CONTRACTION_RULES=[
+    (re.compile(r"\bwon't\b"),"will not"),
+    (re.compile(r"\bcan't\b"),"can not"),
+    (re.compile(r"\bain't\b"),"is not"),
+    (re.compile(r"n't\b")," not"),
+]
+
+def expand_negations(text):
+    try:
+        text=text.replace("\u2019","'")
+        for pattern,replacement in CONTRACTION_RULES:
+            text=pattern.sub(replacement,text)
+        return text
+    except Exception as e:
+        logger.error("expand_negations failed: %s",e)
+        raise
 
 def preprocess_text(text):
     try:
         if not isinstance(text,str):
             return ""
         text=text.lower()
+        text=expand_negations(text)
         text=HTML_PATTERN.sub(" ",text)
         text=URL_PATTERN.sub(" ",text)
         text=DIGIT_PATTERN.sub(" ",text)
@@ -39,7 +56,7 @@ def preprocess_text(text):
         words=[LEEMMATIZER.lemmatize(w) for w in words]
         return " ".join(words)
     except Exception as e:
-        logger.error("Preprocessing failed: %s,e")
+        logger.error("Preprocessing failed: %s",e)
         raise
 
 def removal_small_sentences(df,column="text",min_words=3):

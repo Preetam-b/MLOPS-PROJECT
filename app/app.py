@@ -29,7 +29,7 @@ VECTORIZER_PATH=os.getenv(
     "VECTORIZER_PATH",os.path.join(ROOT_DIR,"models","vectorizer.pkl")
 )
 METRICS_PORT=int(os.getenv("METRICS_PORT","8000"))
-
+UNCERTAIN_THRESHOLD=float(os.getenv("UNCERTAIN_THRESHOLD","0.6"))
 REGISTERED_MODEL_NAME=os.getenv("REGISTERED_MODEL_NAME","my_model")
 MODEL_ALIAS=os.getenv("MODEL_ALIAS","Staging")
 DAGSHUB_REPO_OWNER=os.getenv("DAGSHUB_REPO_OWNER","")
@@ -66,6 +66,12 @@ def load_artifacts():
         with open(VECTORIZER_PATH,"rb") as f:
             vectorizer=pickle.load(f)
         logger.info("Artifacts loaded (source=%s)",MODEL_SOURCE)
+
+        try:
+            vectorizer.transform([preprocess_text("Warm up the lemmetazier")])
+            logger.info("Warm-Up completed")
+        except Exception as e:
+            logger.warning("Warm-Up failed: %s",e)
         return model,vectorizer
     except Exception as e:
         logger.error("Failed to load artifacts: %s",e)
@@ -128,7 +134,12 @@ def main():
                 request_count.labels(status="success").inc()
                 prediction_count.labels(prediction=sentiment).inc()
 
-                if label == 1:
+                if confidence<UNCERTAIN_THRESHOLD:
+                    st.info(
+                        f"Uncertain 🤔  (leaning {sentiment}, "
+                        f"confidence {confidence:.1%})"
+                    )
+                elif label==1:
                     st.success(f"Positive 😀  (confidence {confidence:.1%})")
                 else:
                     st.error(f"Negative 😞  (confidence {confidence:.1%})")
