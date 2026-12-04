@@ -90,6 +90,6 @@ target/
 # Virtual environments
 venv/
 .venv/
-data/
 cred.txt
 local_s3/
+data/
