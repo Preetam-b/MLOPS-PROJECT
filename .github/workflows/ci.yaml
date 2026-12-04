@@ -1,0 +1,42 @@
+name: CI Pipeline
+
+on: push
+
+jobs:
+ project-testing:
+   runs-on: ubuntu-latest
+   env:
+     DAGSHUB_TOKEN:  ${{ secrets.CAPSTONE_PROJECT }}
+     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+     AWS_DEFAULT_REGION: ap-southeast-2
+     S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+     MLFLOW_HTTP_REQUEST_MAX_RETRIES: "10"
+     MLFLOW_HTTP_REQUEST_BACKOFF_FACTOR: "3"
+     MLFLOW_HTTP_REQUEST_TIMEOUT: "120"
+
+   steps:
+     - name: checkout code
+       uses: actions/checkout@v4
+
+     - name: setup python
+       uses: actions/setup-python@v5
+       with:
+        python-version: '3.12'
+     - name: Cache pip dependencies
+       uses: actions/cache@v3
+       with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashfiles('requirements.txt')}}
+        restore-keys: |
+           ${{ runner.os }}-pip-    
+     - name: install dependencies
+       run: |
+         pip install -r requirements.txt
+     - name: Pull data and models from DVC remote
+       run:  dvc pull   
+     - name: run pipeline
+       run: |
+        dvc repro   
+     - name: Show metrics
+       run: dvc metrics show    
