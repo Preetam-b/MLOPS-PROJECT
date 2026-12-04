@@ -92,4 +92,4 @@ venv/
 .venv/
 cred.txt
 local_s3/
-data/
+/data/
