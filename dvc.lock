@@ -5,12 +5,12 @@ stages:
     deps:
     - path: src/connections/s3_connection.py
       hash: md5
-      md5: 66b012a7cef3e34f9be448f55dda2665
-      size: 1114
+      md5: 8afd208331fb28b86b5f89f79f40edb0
+      size: 1088
     - path: src/data/data_ingestion.py
       hash: md5
-      md5: ebcd8ff92f1dbdd7688283f824e794d8
-      size: 3327
+      md5: 0ac85372909c83325a58d92598f1e888
+      size: 3235
     params:
       params.yaml:
         data_ingestion.test_size: 0.2
@@ -30,8 +30,8 @@ stages:
       nfiles: 2
     - path: src/data/data_preprocessing.py
       hash: md5
-      md5: b87d3aa4faeaa89a428af1d32fc28e84
-      size: 2847
+      md5: be4cbc1a90066d6b7cd548c42643f45e
+      size: 2765
     outs:
     - path: data/interim
       hash: md5
@@ -48,8 +48,8 @@ stages:
       nfiles: 2
     - path: src/features/feature_engineering.py
       hash: md5
-      md5: e46a2490603f9843d3ff9e28383dc3c2
-      size: 3496
+      md5: 94c89e15480fc524c85c968fc5388c22
+      size: 3398
     params:
       params.yaml:
         feature_engineering.max_features: 5000
@@ -75,8 +75,8 @@ stages:
       nfiles: 2
     - path: src/model/model_building.py
       hash: md5
-      md5: 7858bdff0107223e89ce1acea6134aee
-      size: 1802
+      md5: 4230fbbbaa7afef82a83511d8aa5b124
+      size: 1745
     outs:
     - path: models/model.pkl
       hash: md5
@@ -96,8 +96,8 @@ stages:
       size: 40699
     - path: src/model/model_evaluation.py
       hash: md5
-      md5: 325213ffcb0e56189d108653ca19e774
-      size: 5733
+      md5: 87baefcb78d7188686e4e180a585ce6b
+      size: 5575
     outs:
     - path: reports/experiment_info.json
       hash: md5
@@ -105,8 +105,8 @@ stages:
       size: 119
     - path: reports/metrics.json
       hash: md5
-      md5: 68e2aafdcd3c13e47bd02ded53f6af1e
-      size: 157
+      md5: 1352a3c650246e8c9f1954bd98acb87a
+      size: 151
   model_registration:
     cmd: python -m src.model.model_register
     deps:
@@ -116,5 +116,5 @@ stages:
       size: 119
     - path: src/model/model_register.py
       hash: md5
-      md5: 3e7667967208ef3172fee31c6902fa75
-      size: 3226
+      md5: 5aa7a4d124e2e197febc11b080f962f2
+      size: 3132
