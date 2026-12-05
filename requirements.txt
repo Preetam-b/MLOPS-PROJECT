@@ -13,3 +13,4 @@ dvc
 dvc-s3
 streamlit
 prometheus-client
+pytest

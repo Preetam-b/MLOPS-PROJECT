@@ -40,3 +40,7 @@ jobs:
         dvc repro   
      - name: Show metrics
        run: dvc metrics show    
+     - name: Download NLTK data
+       run:  python -m nltk.downloader stopwords wordnet omw-1.4
+     - name: Run tests
+       run:  pytest test -v
