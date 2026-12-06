@@ -1,0 +1,32 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# version control and DVC internals
+.git/
+.gitignore
+.dvc/
+.github/
+
+# data, outputs and logs (not needed in the image)
+data/
+reports/
+logs/
+*.log
+mlruns/
+
+# secrets and local files
+.env
+cred.txt
+*.pem
+
+# project parts the app doesn't need
+src/
+test/
+notebooks/
+scripts/
+Dockerfile
+.dockerignore
