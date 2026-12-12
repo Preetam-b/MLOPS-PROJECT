@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: imdb-sentiment
+spec:
+  selector:
+    app: imdb-sentiment
+  ports:
+    -  name: http
+       port: 8501
+       targetPort: 8501
+    -  name: metrics
+       port: 8000
+       targetPort: 8000

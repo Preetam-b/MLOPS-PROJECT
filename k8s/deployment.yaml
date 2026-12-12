@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imdb-sentiment
+spec:
+  replicas: 2
+  selector:
+     matchLabels:
+       app: imdb-sentiment
+  template:
+    metadata:
+      labels:
+        app: imdb-sentiment
+    spec:
+      containers:
+        - name: app
+          image: imdb-sentiment:latest
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8501
+            - name: metrics
+              containerPort: 8000
+          env:
+            -  name: MODEL_SOURCE
+               value: "local"
+            -  name: METRICS_PORT
+               value: "8000"
+          resources:
+            requests:
+               cpu: "250m"
+               memory: "256Mi"
+            limits:
+               cpu: "1"
+               memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 40
+            periodSeconds: 20               
