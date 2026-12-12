@@ -89,8 +89,11 @@ def init_metrics():
         latency=Histogram(
             "app_request_latency_seconds","Prediction latency in seconds"
         )
-        start_http_server(METRICS_PORT)
-        logger.info("Metrics server started on port %s",METRICS_PORT)
+        try:
+           start_http_server(METRICS_PORT)
+           logger.info("Metrics server started on port %s",METRICS_PORT)
+        except OSError:
+            logger.info("Metrics server already running on port %s",METRICS_PORT)
         return request_count,prediction_count,latency
     except Exception as e:
         logger.error("Failed to start metrics: %s",e)
